@@ -450,7 +450,7 @@ li {
 .contact p,
 .location {
   color: #ffffffe1;
-  filter: drop-shadow(0 0 0.6em #fff);
+  /* filter: drop-shadow(0 0 0.6em #fff); */
 }
 .contact h2 {
   margin-bottom: 0;
