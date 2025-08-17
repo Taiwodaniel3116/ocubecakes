@@ -189,13 +189,14 @@ li {
 
 /* About Us */
 .about-us-section {
-  padding-bottom: 0;
-  margin-bottom: 60px;
+  padding-bottom: 10px;
+  /* margin-bottom: 60px; */
+  background: linear-gradient(white, pink, white);
 }
 .about-header {
   text-align: center;
   color: rgb(247, 55, 87);
-  margin-top: 80px;
+  padding-top: 80px;
   margin-bottom: 0;
 }
 .about-us-title {
@@ -222,6 +223,7 @@ li {
   /* border-bottom: 1px solid #000; */
   background-color: rgb(245, 151, 167);
   box-shadow: -1px 5px 7px  rgb(250, 134, 153);
+  padding-top: 60px;
 }
 .our-services-header{
   text-align: center;
@@ -261,40 +263,12 @@ li {
   width: 80%;
   text-align: center;
   /* min-width: 100%; */
-
-  /* animation: scroll 10s linear infinite;
-   */
-
-   /* animation: slideInLeft linear;
-   animation-timeline: view();
-   animation-range: entry 0% cover 30%; */
 }
-
-/* @keyframes scroll {
-  to {
-    transform: translate(100%);
-  }
-} */
 .cupcake {
   width: 80%;
   margin-top: 10px;
   border-radius: 20px;
-  /* box-shadow: 3px 3px 3px #fff; */
-/*   
-  animation: slideInLeft linear;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%; */
 }
-/* @keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(100px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0px);
-  }
-} */
 .services-btn {
  color: white;
  background-color: rgb(245, 109, 131);
@@ -303,10 +277,35 @@ li {
  height: 35px;
  border-radius: 10px;
  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgb(218, 15, 49);
+  box-shadow: 0 0 20px rgb(238, 85, 111);
 }
+/* ANIMATE ON SCROLL */
+ .hidden {
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateX(-100px);
+
+  transition: all 2s;
+ }
+ .show {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(0);
+ }
+ @media(prefers-reduced-motion) {
+  .hidden {
+    transition: none;
+  }
+ }
+/*  */
+
 /* Testimonials */
 .testimonials-section {
   /* border-bottom: 1px solid #000; */
+  background: linear-gradient( white, pink, white); /*  */
 }
 .testimonials-header {
   text-align: center;
@@ -452,6 +451,12 @@ li {
 .location {
   color: #ffffffe1;
   filter: drop-shadow(0 0 0.6em #fff);
+}
+.contact h2 {
+  margin-bottom: 0;
+}
+.contact-message {
+  padding-inline: 5px;
 }
 /* handles */
 /*  */
@@ -628,10 +633,49 @@ form button:hover {
   .contact-header {
     font-size: 2rem;
   }
+  .about-us-title {
+    margin: auto;
+    max-width: 30ch;
+    margin-top: 20px;
+  }
+  .about-us-sub-title {
+    margin: auto;
+    max-width: 40ch;
+    margin-bottom: 20px;
+  }
+  /* SERVICES */
+  .services-sub-heading {
+    margin: auto;
+    max-width: 35ch;
+    margin-bottom: 40px;
+    margin-top: 20px;
+  }
+  .services p {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  /* TESTIMONIALS */
+  .testimonials-header {
+    margin: auto;
+    max-width: 18ch;
+    margin-bottom: 20px;
+  }
   .testimonial-1,
   .testimonial-2,
   .testimonial-3{
     padding-top: 20px ;
+  }
+  /* FAQS */
+  .faqs-header {
+    margin: auto;
+    max-width: 18ch;
+    margin-bottom: 40px;
+  }
+  /* CONTACT */
+  .contact-message {
+    margin: auto;
+    max-width: 35ch;
+    margin-bottom: 40px;
   }
 }
 @media (min-width: 768px) {
@@ -649,108 +693,183 @@ nav {
 }
 .my-name {
   padding-left: 3%;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+}
+.my-name span {
+  padding-left: 45%;
+  font-size: 0.8rem;
 }
 li {
   display: inline-block;
 }
 ul li a {
   margin-right: 1rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 .hamburger span {
   display: none;
 }
 /* Hero */
   .hero-section {
-    display: flex;
-    /* justify-content: center; */
-    padding-inline-start: 4.5rem;
-    padding-inline-end: 2rem;
     padding-top: 4rem;
-    height: max-content;
-    padding-bottom: 3.3rem;
-    overflow-x: hidden;
-    margin-top: 4rem;
   }
   .hero-title {
-    font-size: 2.3rem;
-    text-align: start;
-    max-width: 20ch;
-    padding-top: 0;
-    margin-top: 0;
+    font-size: 3.5rem;
+    text-align: center;
+    padding-top: 80px;
+    margin: auto;
+    width: 20ch; 
   }
   .hero-sub-title {
+    text-align: center;
     margin: auto;
-    width: 38ch;
-    text-align: start;
-    margin-left: 0;
-    margin-bottom: 20px;
+    width: 40ch;
+    font-size: 22px;
   }
-  .hero-img-wrapper{
+  /* .hero-img-wrapper{
     position: absolute;
     width: 360px;
     height: 360px;
     top: -34px;
     right: -85px;
-  }
-  .hero-img-wrapper img {
+  } */
+  /* .hero-img-wrapper img {
     width: 360px;
     height: 360px;
-  }
+  } */
+   .hero-btn {
+    width: 250px;
+    height: 55px;
+    font-size: 18px;
+    margin-top: 25px;
+   }
   /* About */
   .about-header,
   .our-services-header,
   .testimonials-header,
+  .faqs-header,
   .contact-header {
-    font-size: 2rem;
-    margin-top: 5rem;
+    font-size: 2.9rem;
+    margin-top: 1rem;
   }
-  .about-us-sec-wrapper {
-    display: grid;
-    grid-template-columns: 300px 350px;
-    grid-template-rows: repeat(1, 1fr);
-    column-gap: 1.5rem;
-    justify-content: center;
+  .about-header {
+    padding-bottom: 1rem;
   }
-  .about-img-wrapper {
-   grid-row-start: 1;
-   grid-row-end: 1;
-   justify-self: end;
-   align-self: center;
-  }
+ .about-details-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  place-content: center;
+  justify-content: center;
+ }
+ .about-us-title,
+ .about-us-sub-title {
+  text-align: start;
+  padding-left: 1rem;
+ }
+ .about-us-title {
+  padding-top: 2rem;
+  font-size: 1.8rem;
+ }
+ .about-us-sub-title {
+  font-size: 1.3rem;
+ }
   .about-img {
-    width: 250px;
-    height: 250px;
+    width: 270px;
+    height: 270px;
   } 
-  .about-titles-wrapper {
-    grid-column-start: 2;
-    grid-column-end: 2;
-  }
-  .about-us-title {
-    text-align: start;
-  }
-  .about-us-sub-title {
-    text-align: start;
-  }
+
   /* Services */
-  .services-wrapper {
-    display: flex;
-    justify-content: center;
-    flex-direction: row;
-    gap: 1rem;
-  }
-  /* Form */
-  .inbox-section {
-    width: 80%;
-    margin: auto;
+  .services-sub-heading {
+    font-size: 1.5rem;
     padding-bottom: 2rem;
   }
-  .form-container form{
-    width: 80%;
+  .services-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
   }
+.cupcake {
+  width: 330px;
+  height: 300px;
+}
+.services-1,
+.services-2,
+.services-3,
+.services-4,
+.services-5, 
+.services-6 {
+  width: 350px;
+}
+.services h3 {
+  font-size: 1.4rem;
+}
+.services p {
+  font-size: 1.2rem;
+}
+.services-btn {
+  width: 150px;
+  height: 45px;
+  font-size: 1rem;
+}
+
+/* Testimonials */
+.testimonials-section p{
+  font-size: 1.3rem;
+  padding-bottom: 4rem;
+  margin: auto;
+  width: 30ch;
+}
+.testimonials-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.testimonials {
+  width: 300px;
+  font-size: 1.1rem;
+}
+/* FAQs */
+.faqs-section details {
+  font-size: 1.3rem;
+  padding-bottom: 25px;
+  width: 500px;
+  padding-top: 15px;
+}
+/* Footer */
+.contact p {
+  font-size: 1.3rem;
+}
+  .handles-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    margin-top: 4rem;
+  }
+  .info-wrapper {
+    width: 350px;
+    height: max-content;
+  }
+  .info-wrapper p {
+    font-size: 1.3rem;
+  }
+.location {
+  font-size: 1.3rem;
+  padding-left: 20px;
+}
+.address {
+  padding-left: 20px;
+}
   .footer-brand-name {
     font-size: 7rem;
+    padding-top: 5rem;
+    line-height: 30px;
+  }
+  .footer-brand-name span {
+    font-size: 1.4rem;
+    padding-right:10px;
+  }
+  .dev-detail {
+    padding-top: 30px;
+    font-size: 1.2rem;
   }
 }
 
@@ -761,10 +880,15 @@ ul li a {
   }
   .my-name {
   padding-left: 5%;
-  font-size: 2rem;
+  font-size: 2.2rem;
+  line-height: 25px;
   } 
+  .my-name span {
+    font-size: 1.3rem;
+    padding-left: 40%;
+  }
   ul li a {
-  font-size: 1.1rem;
+  font-size: 1.4rem;
   }
   /* .about-us-section,
   .techstack,
@@ -774,16 +898,16 @@ ul li a {
   } */
   /* Hero */
   .hero-section {
-    padding-inline-start: 8rem;
-    padding-inline-end: 2rem;
-    padding-top: 6rem;
-    padding-bottom: 5.5rem;
-    margin-top: 6rem;
+    padding-top: 5rem;
   }
   .hero-title {
-    font-size: 2.9rem;
+    font-size: 4.2rem;
+    padding-top: 60px;
   }
-  .hero-img-wrapper {
+  .hero-sub-title {
+    font-size: 30px;
+  }
+  /* .hero-img-wrapper {
     width: 450px;
     height: 450px;
     top: -65px;
@@ -792,22 +916,137 @@ ul li a {
   .hero-img-wrapper img {
     width: 450px;
     height: 450px;
-  }
+  } */
   .hero-btn {
-    width: 120px;
-    height: 35px;
-  }
+    width: 290px;
+    height: 65px;
+    font-size: 25px;
+    margin-top: 17px;
+   }
   /* About Us*/
   .about-header,
   .our-services-header,
   .testimonials-header,
+  .faqs-header,
   .contact-header {
-    font-size: 2.6rem;
+    font-size: 3.5rem;
   }
-  .about-us-sec-wrapper {
-    grid-template-columns: 300px 350px;
-    column-gap: 3rem;
+  .about-header {
+    padding-bottom: 3rem;
   }
+ .about-details-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  place-content: center;
+  justify-content: center;
+ }
+ .about-us-title,
+ .about-us-sub-title {
+  text-align: start;
+  padding-left: 1.3rem;
+ }
+ .about-us-title {
+  padding-top: 2rem;
+  font-size: 2.3rem;
+ }
+ .about-us-sub-title {
+  font-size: 1.7rem;
+ }
+  .about-img {
+    width: 330px;
+    height: 330px;
+  } 
+  /* Services */
+  .services-sub-heading {
+    font-size: 30px;
+    padding-bottom: 2.5rem;
+  }
+  .cupcake {
+    width: 350px;
+    height: 400px;
+  }
+  .services-1,
+  .services-2,
+  .services-3,
+  .services-4,
+  .services-5, 
+  .services-6 {
+    width: 450px;
+  }
+  .services h3 {
+    font-size: 1.8rem;
+  }
+  .services p {
+    font-size: 1.5rem;
+  }
+  .services-btn {
+    width: 250px;
+    height: 60px;
+    font-size: 1.3rem;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  /* Testimonials */
+  .testimonials-section p{
+    font-size: 30px;
+  }
+  /* 
+  .testimonials-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  } */
+  .testimonials {
+    width: 400px;
+    padding-bottom: 20px;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+/* FAQs */
+.faqs-section details {
+  font-size: 1.7rem;
+  padding-bottom: 30px;
+  width: 500px;
+  padding-top: 20px;
+  width: 650px;
+}
+/* Contact */
+.contact p {
+  font-size: 1.7rem;
+}
+.ri-whatsapp-fill,
+.ri-tiktok-fill,
+.ri-instagram-fill,
+.ri-facebook-fill,
+.ri-mail-fill {
+ font-size: 1.6rem;
+}
+.info-wrapper {
+  width: 400px;
+}
+.info-wrapper p {
+  font-size: 1.6rem;
+}
+ .location {
+  font-size: 30px;
+ }
+ .footer-brand-name {
+  font-size: 9.5rem;
+  padding-top: 7rem;
+  line-height: 35px;
+}
+.footer-brand-name span {
+  font-size: 1.7rem;
+  padding-left: 75%;
+}
+.dev-detail {
+  padding-top: 30px;
+  font-size: 1.5rem;
+}
+.back-to-top {
+  font-size: 1.6rem;
+  width: 30px;
+  height: 30px;
+}
 }
 @media (min-width: 1440px) {
   /* Nav */ 
@@ -872,6 +1111,31 @@ ul li a {
     font-size: 1.6rem;
     max-width: 35ch;
   }
+
+  /* CONTACT */
+  .handles-wrapper {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .contact-message {
+    max-width: 50ch;
+  }
+  .info-wrapper {
+    width: 410px;
+  }
+  .info-wrapper p {
+    font-size: 1.5rem;
+  }
+  .mail-wrapper {
+    margin-bottom: 0;
+  }
+.location {
+  font-size: 1.6rem;
+  padding-left: 40px;
+  padding-top: 30px;
+}
+.address {
+  padding-left: 40px;
+}
 }
 
 @media (min-width: 1650px) {
