@@ -1172,9 +1172,6 @@ ul li a {
 }
 
 @media (min-width: 1750px) {
-  .header {
-    /* background-color: lightblue; */
-  }
   nav {
     margin-right: 12%;
   }
